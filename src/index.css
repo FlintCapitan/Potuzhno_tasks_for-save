@@ -1,0 +1,234 @@
+/* styles.css */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Press Start 2P', cursive;
+  background-color: #2d2d2d;
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+div {
+  max-width: 800px;
+  margin: 0 auto;
+  background: #1a1a1a;
+  border-radius: 0;
+  padding: 20px;
+  border: 4px solid #00ff00;
+  box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+}
+
+ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+div > div {
+  background: #000;
+  margin: 15px 0;
+  padding: 15px;
+  border: 2px solid #00ff00;
+  border-radius: 0;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Анимации при наведении на задачи */
+div > div:hover {
+  transform: translateX(10px) scale(1.02);
+  box-shadow: 0 0 20px rgba(0, 255, 0, 0.7);
+  background: #111;
+  border-color: #ffff00;
+}
+
+div > div:hover::before {
+  content: ">";
+  color: #ffff00;
+  font-size: 14px;
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  animation: blink 0.6s infinite;
+}
+
+div > div:hover p:first-child {
+  color: #ffff00;
+  transform: translateX(15px);
+  transition: all 0.3s ease;
+}
+
+div > div:hover p:last-child {
+  color: #ff00ff;
+  transform: translateX(15px);
+  transition: all 0.3s ease 0.1s;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+div > div::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 0, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+div > div:hover::after {
+  left: 100%;
+}
+
+p {
+  margin: 8px 0;
+  font-size: 10px;
+  color: #00ff00;
+  line-height: 1.5;
+  transition: all 0.3s ease;
+}
+
+p:first-child {
+  font-weight: bold;
+  color: #ffff00;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+p:last-child {
+  color: #00ffff;
+  font-style: normal;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 2px solid #ff00ff;
+  border-radius: 0;
+  background: #000;
+  color: #00ff00;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 10px;
+  outline: none;
+  transition: all 0.2s ease;
+  display: block;
+}
+
+input:focus {
+  border-color: #00ffff;
+  box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+  background: #111;
+}
+
+input:hover {
+  border-color: #ffff00;
+}
+
+input::placeholder {
+  color: #666;
+  font-size: 8px;
+}
+
+button {
+  background: #000;
+  color: #00ff00;
+  padding: 15px 25px;
+  border: 2px solid #00ff00;
+  border-radius: 0;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 10px;
+  cursor: pointer;
+  margin: 15px 0 5px 0;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  display: block;
+  width: 100%;
+}
+
+button:hover {
+  background: #00ff00;
+  color: #000;
+  box-shadow: 0 0 20px rgba(0, 255, 0, 0.7);
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+  
+  div {
+    padding: 15px;
+    border-width: 3px;
+  }
+  
+  p {
+    font-size: 8px;
+  }
+  
+  p:first-child {
+    font-size: 10px;
+  }
+  
+  input {
+    font-size: 8px;
+    padding: 10px;
+  }
+  
+  button {
+    font-size: 8px;
+    padding: 12px 20px;
+  }
+  
+  div > div {
+    margin: 10px 0;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 5px;
+  }
+  
+  div {
+    padding: 10px;
+    border-width: 2px;
+  }
+  
+  p {
+    font-size: 7px;
+    line-height: 1.4;
+  }
+  
+  p:first-child {
+    font-size: 8px;
+  }
+  
+  input {
+    font-size: 7px;
+    padding: 8px;
+  }
+  
+  button {
+    font-size: 7px;
+    padding: 10px 15px;
+  }
+}
